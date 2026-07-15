@@ -1,0 +1,7 @@
+let currentLang=localStorage.getItem('jlp-lang')||'en';
+const qs=(s,c=document)=>c.querySelector(s),qsa=(s,c=document)=>[...c.querySelectorAll(s)];
+function applyLanguage(){document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';const t=qs('#langText');if(t)t.textContent=currentLang==='en'?'العربية':'EN';qsa('[data-en]').forEach(el=>{const value=el.dataset[currentLang];if(value)el.textContent=value});document.body.style.fontFamily=currentLang==='ar'?"'Noto Kufi Arabic',Inter,sans-serif":"Inter,'Noto Kufi Arabic',sans-serif"}
+function initHeader(){const h=qs('#header'),menu=qs('#nav'),btn=qs('#menuBtn');window.addEventListener('scroll',()=>h&&h.classList.toggle('scrolled',scrollY>20));btn?.addEventListener('click',()=>menu?.classList.toggle('open'));qs('#langToggle')?.addEventListener('click',()=>{currentLang=currentLang==='en'?'ar':'en';localStorage.setItem('jlp-lang',currentLang);applyLanguage()})}
+function initReveal(){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.12});qsa('.reveal').forEach(el=>obs.observe(el))}
+function initForm(){qs('#contactForm')?.addEventListener('submit',e=>{e.preventDefault();alert(currentLang==='ar'?'شكراً لتواصلكم. سيتصل بكم فريقنا قريباً.':'Thank you. Our team will contact you shortly.');e.target.reset()})}
+document.addEventListener('DOMContentLoaded',()=>{applyLanguage();initHeader();initReveal();initForm()});
