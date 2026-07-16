@@ -105,7 +105,7 @@ button,input,textarea,select{font:inherit}
 .footer-policies{display:flex;gap:24px}
 .footer-policies a{color:var(--muted);text-decoration:none;font-size:.84rem}
 .footer-policies a:hover{color:var(--blue)}
-.footer-bottom>p{margin:0;color:var(--muted);font-size:.84rem}
+.footer-bottom>p{margin:0;color:var(--muted);font-size:.84rem}.footer-dev{display:flex;align-items:center;gap:3px;color:var(--muted);font-size:.84rem}
 /* RTL */[dir=rtl] .brand{margin-right:0;margin-left:auto}
 [dir=rtl] .timeline{border-left:0;border-right:2px solid var(--blue);padding-left:0;padding-right:28px}
 [dir=rtl] .contact-card{border-left:0;border-right:4px solid var(--blue)}
