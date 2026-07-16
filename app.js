@@ -4,7 +4,7 @@ function qsa(s,c){return[...(c||document).querySelectorAll(s)]}
 function applyLanguage(){
   document.documentElement.lang=currentLang;
   document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
-  var t=qs('#langText');if(t)t.textContent=currentLang==='en'?'Arabic':'EN';
+  var t=qs('#langText');if(t)t.textContent=currentLang==='en'?'EN':'العربية';
   qsa('[data-en]').forEach(function(el){
     var v=el.getAttribute('data-'+currentLang);
     if(v)el.textContent=v
